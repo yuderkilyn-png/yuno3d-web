@@ -1,0 +1,30 @@
+#so-video {
+  display: block;
+  width: 100%;
+  max-width: 368px;
+  aspect-ratio: 368 / 512;
+  margin: 16px auto;
+  background: #23262f;
+  border-radius: 24px;
+}
+
+.so-pasos {
+  display: grid;
+  gap: 8px;
+}
+
+.so-pasos button {
+  padding: 14px 18px;
+  text-align: left;
+  font: 700 17px Fredoka, system-ui, sans-serif;
+  background: transparent;
+  color: var(--letra);
+  border: 2px solid var(--celeste);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.so-pasos button[aria-current="step"] {
+  background: var(--celeste);
+  color: var(--tinta);
+}

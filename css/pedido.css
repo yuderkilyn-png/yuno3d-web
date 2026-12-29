@@ -1,0 +1,29 @@
+.campo {
+  display: block;
+  margin: 14px 0;
+  font-weight: 700;
+}
+
+.campo input,
+.campo textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  font: 16px "Nunito Sans", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--letra);
+  border: 2px solid var(--celeste);
+  border-radius: 14px;
+}
+
+#pe-enviar {
+  width: 100%;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#pe-aviso {
+  margin: 12px 0;
+}

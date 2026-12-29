@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Llaveros personalizados, souvenirs y regalos impresos en 3D.">
+  <title>Yuno 3D · Ideas que toman forma</title>
+
+  <!-- Canonical (reemplazá TU-SITIO.netlify.app por tu URL final) -->
+  <link rel="canonical" href="https://TU-SITIO.netlify.app/">
+
+  <!-- Open Graph (vista previa en WhatsApp y redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yuno 3D · Ideas que toman forma">
+  <meta property="og:description" content="Llaveros personalizados, souvenirs y regalos impresos en 3D.">
+  <meta property="og:url" content="https://TU-SITIO.netlify.app/">
+  <meta property="og:image" content="https://TU-SITIO.netlify.app/img/logo.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <div class="intro" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+  <div class="aviso">✦ Diseñamos, personalizamos y creamos ✦</div>
+  <div class="contenedor">
+    <header>
+      <img src="img/logo.png" alt="Logo de Yuno 3D">
+      <b>Yuno <span>3D</span></b>
+      <a href="https://instagram.com/yuno_3d" target="_blank" rel="noopener">Instagram</a>
+    </header>
+    <main>
+      <div class="portada" id="portada"></div>
+      <ul class="beneficios">
+        <li>🎨 A tu gusto</li>
+        <li>🧊 Impreso en 3D</li>
+        <li>💬 Pedí por WhatsApp</li>
+      </ul>
+
+      <section id="productos">
+        <h2>Nuestros productos</h2>
+        <div class="filtros" id="filtros"></div>
+        <div class="grilla" id="grilla"></div>
+      </section>
+
+      <section id="disena">
+        <h2>Diseñá tu llavero</h2>
+        <p>Elegí un color, sumá elementos y movelos con el dedo.</p>
+        <canvas id="ed-lienzo" width="864" height="1152"></canvas>
+        <h3>Color del llavero</h3>
+        <div class="ed-fila" id="ed-colores"></div>
+        <h3>Formas y líneas</h3>
+        <div class="ed-fila" id="ed-formas"></div>
+        <h3>Imagen y texto</h3>
+        <label class="ed-boton">Subir imagen
+          <input type="file" id="ed-archivo" accept="image/png, image/jpeg, image/webp" hidden>
+        </label>
+        <div class="ed-fila">
+          <input type="text" id="ed-nombre" maxlength="14" placeholder="Tu nombre" aria-label="Texto para el llavero">
+          <button type="button" class="ed-boton" id="ed-agregar">Agregar</button>
+        </div>
+        <div id="ed-panel" hidden>
+          <h3>Editar elemento</h3>
+          <label class="ed-control" data-para="forma linea texto">Color <input type="color" id="ed-color"></label>
+          <label class="ed-control">Tamaño <input type="range" id="ed-tamano" min="30" max="250"></label>
+          <label class="ed-control">Giro <input type="range" id="ed-giro" min="-180" max="180"></label>
+          <label class="ed-control" data-para="linea">Largo <input type="range" id="ed-largo" min="60" max="300"></label>
+          <label class="ed-control" data-para="linea">Grosor <input type="range" id="ed-grosor" min="3" max="30"></label>
+          <label class="ed-control" data-para="ondas">Picos u olas <input type="range" id="ed-picos" min="1" max="10"></label>
+          <label class="ed-control" data-para="ondas">Altura <input type="range" id="ed-altura" min="5" max="60"></label>
+          <label class="ed-control" data-para="imagen">Fuerza del recorte <input type="range" id="ed-tolerancia" min="5" max="120" value="40"></label>
+          <div class="ed-fila">
+            <button type="button" class="ed-boton" id="ed-quitar" data-para="imagen">Quitar fondo</button>
+            <button type="button" class="ed-boton" id="ed-restaurar" data-para="imagen">Restaurar fondo</button>
+            <button type="button" class="ed-boton" id="ed-frente">Traer al frente</button>
+            <button type="button" class="ed-boton" id="ed-borrar">Borrar</button>
+          </div>
+        </div>
+        <button type="button" class="ed-boton" id="ed-descargar">Descargar diseño</button>
+      </section>
+
+      <section id="soportes">
+        <h2>Soporte multiuso</h2>
+        <p>Mirá cómo se instala y se usa.</p>
+        <div class="video">
+          <video id="so-video" controls muted playsinline preload="metadata" poster="img/soporte-portada.jpg" src="video/soporte.mp4"></video>
+          <span id="so-actual">Tocá reproducir</span>
+        </div>
+        <ol class="pasos">
+          <li><button type="button" data-segundo="0">Perforar la pared</button></li>
+          <li><button type="button" data-segundo="8">Atornillar el soporte</button></li>
+          <li><button type="button" data-segundo="26">Colgar la correa</button></li>
+          <li><button type="button" data-segundo="30">Colgar la campera</button></li>
+          <li><button type="button" data-segundo="34">Apoyar el casco</button></li>
+        </ol>
+      </section>
+
+      <section id="pedidos"></section>
+    </main>
+    <footer><b>Yuno 3D</b><p>Ideas que toman forma en 3D.<br>Envíos y pagos: los coordinamos por WhatsApp.</p></footer>
+  </div>
+  <nav class="menu">
+    <a href="#productos">🛍️<br>Productos</a>
+    <a href="#disena">🎨<br>Diseñar</a>
+    <a href="#soportes">▶️<br>Soporte</a>
+    <a href="#pedidos">🛒<br>Pedido <b id="total"></b></a>
+  </nav>
+  <script src="js/productos.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/pagina.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>
